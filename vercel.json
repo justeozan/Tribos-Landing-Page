@@ -1,5 +1,8 @@
 {
+  "regions": ["fra1"],
   "rewrites": [
-    { "source": "/privacy", "destination": "/confidentialite.html" }
+    { "source": "/privacy", "destination": "/confidentialite.html" },
+    { "source": "/g/:code", "destination": "/api/invite?k=g&c=:code" },
+    { "source": "/c/:code", "destination": "/api/invite?k=c&c=:code" }
   ]
 }

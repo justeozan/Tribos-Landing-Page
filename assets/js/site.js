@@ -1203,6 +1203,9 @@
     if (copy) {
       var label = copy.querySelector("[data-share-label]") || copy;
       var original = label.textContent;
+      // data-copy-value copies that value alone (an invite code) instead of
+      // the message and its link.
+      var value = copy.dataset.copyValue || full;
       copy.addEventListener("click", function () {
         var done = function () {
           label.textContent = "Copié\u202f!";
@@ -1213,13 +1216,13 @@
           }, 2400);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(full).then(done, fallbackCopy);
+          navigator.clipboard.writeText(value).then(done, fallbackCopy);
         } else {
           fallbackCopy();
         }
         function fallbackCopy() {
           var area = document.createElement("textarea");
-          area.value = full;
+          area.value = value;
           area.setAttribute("readonly", "");
           area.style.position = "fixed";
           area.style.opacity = "0";
