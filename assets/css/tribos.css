@@ -2925,6 +2925,49 @@ html:not(.js) [data-needs-js] {
   display: none;
 }
 
+/* ---------- Invite link page (/g/CODE, /c/CODE, rendered by api/invite.js) ---------- */
+/* The code is the one thing the visitor carries into the app: large Geist
+   Mono on the same dashed well as .share-msg. The round photo is the group's
+   or the coach's own, the only user picture the site ever shows. */
+.invite-who {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.invite-who h2 {
+  margin-bottom: var(--s-1);
+}
+
+.invite-who p {
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.invite-photo {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+}
+
+.invite-code {
+  margin-top: var(--s-5);
+  padding: var(--s-4) var(--s-5);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-card);
+  background: rgb(8 6 5 / 0.5);
+  font-family: var(--font-mono);
+  font-size: var(--step-3);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: var(--text);
+  user-select: all;
+}
+
 .invite-form {
   margin-top: var(--s-7);
   padding-top: var(--s-6);

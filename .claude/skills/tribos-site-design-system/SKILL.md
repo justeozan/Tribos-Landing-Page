@@ -139,6 +139,7 @@ Classes de `tribos.css`, dans l'ordre du fichier. Réutiliser avant d'inventer.
 | Formulaires | `.form` `.form-inline` `.field` `.chips` `.chip` `.consent-note` `.form-status` `.honeypot` | label au-dessus (ou `sr-only` en ligne) ; erreurs sous le champ ; aucune case précochée |
 | Pied de page | `.footer` `.footer-grid` `.footer-mark` `.footer-bottom` | colonnes calmes, mot-symbole « Tribos » géant presque noir |
 | Pages secondaires | `.page-hero` `.page-head` `.feature-rows` `.feature-row` `.timeline` `.timeline-step` `.invite` `.testflight` `.doc` | même grammaire que l'accueil |
+| Lien d'invitation | `.invite` + `.invite-who` `.invite-photo` `.invite-code` | code en Geist Mono sur le puits pointillé de `.share-msg` ; bouton « Copier le code » = `[data-share-copy]` avec `data-copy-value` (copie le code seul) |
 | Widgets de l'app | `.appui` + `.ui-card` `.ui-streak` `.ui-stat` (`.ui-points`, `.ui-sessions`, `.ui-band`) `.ui-board` `.ui-row` `.ui-group` `.ui-banner` `.ui-goal` `.ui-chat` `.ui-msg` `.ui-ava` | reconstruits depuis le code de l'app (fichier cité sur chaque bloc) : mêmes polices, couleurs, rayons, marges, à la taille de l'iPhone 6,9" ; graisses = celles que l'app affiche (voir § 12) ; données du groupe de démo « Les Loups » ; icônes Material de l'app (`assets/appui/icons.svg`) |
 | Dock mobile | `.cta-dock` | un lien, jamais un champ |
 
@@ -157,6 +158,13 @@ inscription (blaze profond) → pied de page.
 blaze. **Merci** : bandeau sommet + titre → encart iPhone (blaze profond) →
 invitation → taille du groupe → la suite. **404** : bandeau sentier + titre.
 **Pages légales** : en-tête + `.doc`, sans image.
+**Invitation** (`/g/CODE` groupe, `/c/CODE` coach, rendue côté serveur par
+`api/invite.js`, seule page servie par une fonction) : bandeau sentier + titre
+(nom du groupe ou du coach en `.lit`) → carte du code → étapes dans l’app →
+encart bêta iPhone (blaze profond) → lien Android. Code inconnu, expiré ou déjà
+utilisé : même bandeau, « Ce lien n’est plus valable », retour à l’accueil.
+La coquille (nav, script du `<head>`, pied de page) y est recopiée de
+`404.html` : la modifier là aussi.
 
 Surtitres (eyebrows) : **deux sur l'accueil** (hero et inscription, avec la
 pastille « en direct »), un en tête de chaque page secondaire. Jamais de
@@ -180,7 +188,9 @@ encore.
   photo de stock comme décor, jamais d'illustration BD ou 2D, jamais l'ancien
   loup (d'où l'absence de la carte « Séance du jour », qui le porte). Seules
   photos admises : celles du groupe de démo (avatars de Max, Alex, Lena et
-  bannière, CC0), et seulement **dans** les widgets et les captures.
+  bannière, CC0), et seulement **dans** les widgets et les captures. Exception :
+  la photo du groupe ou du coach sur **sa propre** page d’invitation, ronde,
+  56px (`.invite-photo`), et dans l’aperçu du lien.
 - **Logo** : l'icône de l'app (`assets/brand/app_icon.png` du dépôt
   `justeozan/Tribos`), déclinée par `build_brand()` de
   `tools/build-assets.py` (nav, favicons, icône Apple, 192, 512). Après un
@@ -321,3 +331,7 @@ gardent la grille entière (3 x 2).
   demandés : apps de sport compatibles (annoncées « Bientôt », l'app n'en lit
   aucune) et emplacement pour les salles partenaires (vide, aucun partenariat
   à ce jour).
+- **2026-11-28** : pages des liens d’invitation de l’app (`/g/`, `/c/`), dans
+  la grammaire des pages secondaires (bandeau sentier, `.invite`, encart blaze
+  profond). Ajouts : `.invite-who`, `.invite-photo`, `.invite-code`, et
+  `data-copy-value` sur le bouton de copie.

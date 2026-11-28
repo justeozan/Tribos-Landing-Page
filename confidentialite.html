@@ -111,7 +111,7 @@
               Ce que Tribos collecte, pourquoi, et ce que tu peux demander à tout
               moment.
             </p>
-            <p class="doc-meta">Dernière mise à jour&#8239;: 12 octobre 2026</p>
+            <p class="doc-meta">Dernière mise à jour&#8239;: 28 novembre 2026</p>
           </div>
 
           <!-- ================= CORPS LEGAL ================= -->
@@ -183,6 +183,24 @@
                 propriétaire ou de membre).
               </li>
               <li>
+                <strong>Votre coach, si vous en acceptez un.</strong> Le lien
+                entre vous et votre coach&#8239;: vos deux identifiants, le code
+                d’invitation, l’état du lien (en attente, actif ou terminé),
+                ses dates, et le dernier encouragement que votre coach vous a
+                envoyé (500&nbsp;caractères au plus).
+              </li>
+              <li>
+                <strong>Vos activités de santé, si vous l’autorisez.</strong>
+                Sur Android, depuis Health Connect&#8239;: le type d’activité, son
+                début, sa fin, sa durée, la distance, les calories, le nombre de
+                pas et l’application d’origine. Sur iPhone, depuis
+                l’app Santé&#8239;: vos entraînements (type, dates, durée, distance
+                et calories). Tribos ne fait que lire ces données, n’écrit
+                jamais dans Health Connect ni dans Santé, et les garde sur votre
+                compte pour retrouver vos séances sur tous vos appareils. Elles
+                ne sont visibles que par vous.
+              </li>
+              <li>
                 <strong>Vos messages.</strong> Le texte des messages que vous
                 envoyez dans le chat de votre groupe, avec leur date.
               </li>
@@ -222,10 +240,11 @@
 
             <p>
               Pas de position géographique, pas de contacts, pas d’identifiant
-              publicitaire. Pas de nombre de pas, de fréquence cardiaque ni
-              d’aucune donnée de capteur&#8239;: Tribos ne se connecte à aucune
-              application ni à aucune montre de santé. Les séances comptabilisées
-              sont celles que vous déclarez vous-même en terminant une séance.
+              publicitaire. Pas de fréquence cardiaque ni d’autre donnée de
+              capteur&#8239;: Tribos ne lit aucun capteur directement. Les seules
+              données de santé lues sont les activités listées plus haut, et
+              seulement si vous l’autorisez&#8239;; vous pouvez retirer cet accès
+              à tout moment dans Health Connect ou dans l’app Santé.
             </p>
 
             <p>
@@ -235,10 +254,12 @@
             </p>
 
             <p>
-              Sur Android, elle ne demande qu’une seule autorisation
-              système&#8239;: l’accès à Internet. Sur iPhone, l’accès à vos photos
-              ou à l’appareil photo ne sert qu’au moment où vous choisissez une
-              photo de profil ou une photo de groupe.
+              Sur Android, elle demande l’accès à Internet et, si vous activez
+              la synchronisation, la lecture des activités Health Connect
+              listées plus haut. Sur iPhone, l’accès à vos photos ou à
+              l’appareil photo ne sert qu’au moment où vous choisissez une
+              photo de profil ou une photo de groupe, et l’accès à Santé ne
+              porte que sur la lecture de vos entraînements.
             </p>
 
             <h3>Pourquoi nous les utilisons</h3>
@@ -253,6 +274,10 @@
                 Faire fonctionner Tribos&#8239;: suivre votre programme, compter
                 vos séances et vos points, calculer l’objectif de la semaine de
                 votre groupe, afficher le chat et les défis.
+              </li>
+              <li>
+                Si vous avez accepté un coach, lui permettre de suivre votre
+                progression et de vous encourager.
               </li>
               <li>
                 Modérer&#8239;: traiter les signalements, retirer les contenus
@@ -278,6 +303,20 @@
               que vous leur lancez. C’est le principe même de l’application.
             </p>
 
+            <p>
+              Si vous acceptez le code d’un coach, ce coach voit vos séances
+              terminées, votre série et votre programme en cours. Rien
+              d’autre&#8239;: ni vos messages de groupe, ni vos activités de santé.
+              Vous pouvez arrêter ce partage à tout moment depuis votre profil.
+            </p>
+            <p>
+              Un lien d’invitation (tribos.evey.run/g/… pour un groupe,
+              tribos.evey.run/c/… pour un coach) affiche à toute personne qui
+              le reçoit le nom et la photo du groupe, ou le pseudo et la photo
+              du coach. Il n’affiche ni les membres, ni leurs séances. Un lien
+              coach cesse de fonctionner une fois accepté, et au bout de
+              7&nbsp;jours.
+            </p>
             <p>
               Les photos de profil et de groupe sont servies par une adresse web
               non répertoriée&#8239;: une personne qui obtiendrait cette adresse
@@ -465,19 +504,28 @@
               groupes voient ce qui est décrit plus haut.
             </p>
 
-            <p>Nous faisons appel à deux sous-traitants&#8239;:</p>
+            <p>Nous faisons appel à trois sous-traitants&#8239;:</p>
 
             <p>
               <strong>Appwrite Cloud</strong>, région de données située à
               Francfort (Allemagne, Union européenne), qui héberge les données
               de l’application (comptes, profils, activité, groupes, messages,
-              défis, signalements et photos) ainsi que le site, et qui exécute
-              le traitement du formulaire d’inscription. À ce titre, Appwrite
+              défis, signalements et photos), et qui exécute le traitement
+              du formulaire d’inscription. À ce titre, Appwrite
               reçoit et stocke également de façon transitoire l’adresse e-mail
               saisie dans le formulaire, ainsi que les données techniques
               associées à l’envoi.
             </p>
 
+            <p>
+              <strong>Vercel</strong>, société établie à San Francisco, aux
+              États-Unis, qui héberge ce site, y compris les pages des liens
+              d’invitation, depuis sa région de Francfort. Vercel reçoit
+              l’adresse IP des visiteurs et les données techniques de chaque
+              requête. Pour afficher une page d’invitation, le site lit dans
+              l’application le nom et la photo du groupe, ou le pseudo et la
+              photo du coach, sans les conserver.
+            </p>
             <p>
               <strong>Resend</strong>, société établie à San Francisco, aux
               États-Unis, qui stocke la liste d’attente (votre adresse e-mail)
@@ -529,8 +577,8 @@
 
             <p>
               Les données de l’application sont stockées dans l’Union
-              européenne, en Allemagne. L’hébergement du site et le traitement
-              du formulaire y sont également réalisés.
+              européenne, en Allemagne. Le traitement du formulaire et les
+              pages des liens d’invitation y sont également réalisés.
             </p>
 
             <p>
@@ -546,6 +594,12 @@
               les mesures supplémentaires prévues par ce même accord.
             </p>
 
+            <p>
+              Vercel, qui héberge le site, est établi aux États-Unis&#8239;: les
+              données techniques des visites (adresse IP notamment) peuvent y
+              être traitées, dans le cadre de l’accord de traitement des
+              données de Vercel et de ses clauses contractuelles types.
+            </p>
             <p>
               Les requêtes adressées à Google Fonts et à Shorebird peuvent
               également être traitées aux États-Unis, où ces sociétés sont
