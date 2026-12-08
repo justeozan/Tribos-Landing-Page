@@ -2271,6 +2271,239 @@ html:not(.js) .sequence-screen + .sequence-screen {
   }
 }
 
+/* ---------- Install: the closing panel ---------- */
+/* The signup panel, turned into the install step. The visitor picks a
+   platform (Android or Apple, radio cards with the logos); the store frame
+   for that platform copies the store listing on a graphite card: icon, title,
+   subtitle, then the version and the latest news. Two buttons below it, then
+   the three steps for that platform. Choices are CSS :has() swaps, no JS. */
+
+@media (min-width: 960px) {
+  .signup .install-body {
+    grid-area: form;
+  }
+}
+
+.install-body {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+}
+
+.platform {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.platform-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  min-height: 60px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-card);
+  border: 1px solid rgb(255 236 214 / 0.3);
+  background: rgb(13 11 9 / 0.24);
+  color: var(--on-blaze);
+  font-size: var(--step-0);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.platform-logo {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.platform-option:hover {
+  background: rgb(13 11 9 / 0.4);
+  border-color: rgb(255 236 214 / 0.55);
+}
+
+.install:has(#plat-apple:checked) .platform-apple,
+.install:has(#plat-android:checked) .platform-android {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--on-accent);
+}
+
+.install-body:has(#plat-apple:focus-visible) .platform-apple,
+.install-body:has(#plat-android:focus-visible) .platform-android {
+  outline: 2px solid var(--on-blaze);
+  outline-offset: 3px;
+}
+
+.install:has(#plat-apple:checked) .store-android,
+.install:has(#plat-android:checked) .store-apple {
+  display: none;
+}
+
+.store {
+  display: grid;
+  gap: var(--s-5);
+}
+
+/* The store card is a light card, like the store's own listing and the
+   app's widget cards: ivory on the blaze, ink text. */
+.store-frame {
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border-radius: var(--r-card);
+  background: var(--text);
+  border: 1px solid rgb(13 11 9 / 0.12);
+  box-shadow: var(--shadow-2);
+}
+
+.store-head {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: center;
+}
+
+.store-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 17px;
+}
+
+.store-title {
+  font-family: var(--font-text);
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--bg);
+}
+
+.store-sub {
+  margin-top: 0.2rem;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  color: var(--surface-2);
+}
+
+.store-meta {
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--blaze-mid);
+}
+
+.store-facts {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+  padding-top: var(--s-5);
+  border-top: 1px solid rgb(13 11 9 / 0.12);
+}
+
+.store-facts > div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.store-facts dt {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--surface-2);
+  opacity: 0.7;
+}
+
+.store-facts dd {
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--surface-2);
+}
+
+.store-facts .store-version {
+  font-size: var(--step-0);
+  font-weight: 600;
+  color: var(--bg);
+}
+
+.store-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-3);
+}
+
+/* Official store badges (Apple, Google), used unaltered at their own
+   proportions: 48px high. */
+.store-badge {
+  flex: none;
+  display: inline-flex;
+  line-height: 0;
+}
+
+.store-badge img {
+  height: 48px;
+  width: auto;
+}
+
+.store-actions .btn {
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
+
+.install-steps {
+  grid-column: 1 / -1;
+}
+
+.install-steps h3 {
+  margin-bottom: var(--s-4);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--on-blaze);
+}
+
+.install-list {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.install-list li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: start;
+  font-size: var(--step--1);
+  color: var(--panel-fg-dim);
+}
+
+.install-list .icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.22em;
+  color: var(--panel-fg);
+}
+
+.install-list strong {
+  color: var(--panel-fg);
+}
+
+.install:has(#plat-apple:checked) .steps-android,
+.install:has(#plat-android:checked) .steps-apple {
+  display: none;
+}
+
+@media (min-width: 760px) {
+  .install-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-4) clamp(1.5rem, 3vw, 2.75rem);
+  }
+}
+
 /* ---------- Forms ---------- */
 .form {
   display: grid;

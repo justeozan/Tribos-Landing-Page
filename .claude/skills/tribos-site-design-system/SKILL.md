@@ -21,7 +21,7 @@ Ce que l'utilisateur a validé, à ne pas défaire sans son accord explicite :
 
 ## 1. Lecture du design
 
-*Landing grand public d'une app de sport entre amis (bêta), en français et au
+*Landing grand public d'une app de sport entre amis (sur l'App Store), en français et au
 tutoiement, pour des 18-35 ans qui veulent s'y remettre à plusieurs. Langage
 sport-tech premium, sombre et chaleureux. Socle : HTML/CSS/JS écrits à la main,
 Geist, Phosphor, animations CSS et IntersectionObserver. Le produit se montre
@@ -135,7 +135,7 @@ Classes de `tribos.css`, dans l'ordre du fichier. Réutiliser avant d'inventer.
 | Salles partenaires | `.partners` `.partners-copy` `.partner-grid` `.partner-slot` (`.is-empty`) | invitation + grille de 6 emplacements (3 x 2) ; la première case dit « Ta salle ici », les autres un + ; un logo prend une case quand un partenariat est signé |
 | Affiche orange | `.blaze` (`.blaze-deep`) `.band` `.band-inner` | 2 ou 3 par page au plus |
 | FAQ | `.faq-split` `.faq-head` `.faq` `.faq-more` | titre épinglé à gauche, réponses à droite ; `<details>` natif |
-| Inscription | `.finale` `.finale-body` `.signup` `.signup-head` `.signup-support` `.assurances` `.signup-next` | panneau blaze profond qui monte sur le pied du dernier plan ; formulaire à droite |
+| Installation (`#installer`) | `.finale` `.finale-body` `.signup.install` `.install-head` `.install-body` `.platform` `.store` `.store-frame` `.store-actions` `.install-steps` `.install-list` | panneau blaze profond qui monte sur le pied du dernier plan ; à gauche le choix de la plateforme (Android ou Apple, cartes radio avec le logo officiel Google Play ou App Store, `:has()` sans JS) et la fiche du store sur carte ivoire (icône, titre, sous-titre, version, dernière nouveauté) ; badge officiel du store (`assets/brand/stores/`) et « Rejoindre la bêta » ; trois étapes par plateforme dessous |
 | Formulaires | `.form` `.form-inline` `.field` `.chips` `.chip` `.consent-note` `.form-status` `.honeypot` | label au-dessus (ou `sr-only` en ligne) ; erreurs sous le champ ; aucune case précochée |
 | Pied de page | `.footer` `.footer-grid` `.footer-mark` `.footer-bottom` | colonnes calmes, mot-symbole « Tribos » géant presque noir |
 | Pages secondaires | `.page-hero` `.page-head` `.feature-rows` `.feature-row` `.timeline` `.timeline-step` `.invite` `.testflight` `.doc` | même grammaire que l'accueil |
@@ -152,7 +152,7 @@ Une famille de mise en page apparaît **une seule fois** par page.
 (groupe) → Des points (chiffres + ne fait pas) → Tes autres apps compteront
 aussi (hub, « Bientôt ») → Les salles partenaires (emplacements) → Ensemble on
 est plus forts (affiche blaze) → FAQ (deux colonnes) → dernier plan +
-inscription (blaze profond) → pied de page.
+installation (blaze profond) → pied de page.
 
 **Entreprises** : bandeau sommet + titre → lignes de raisons → frise → affiche
 blaze. **Merci** : bandeau sommet + titre → encart iPhone (blaze profond) →
@@ -236,8 +236,9 @@ chiffre, témoignage ou fonction inventés (vérifier contre l'app). Dans un
 widget, le texte est celui de l'app, à la lettre (« continue ! » avec l'espace
 de l'app) ; les noms de programme à tiret (« Jour 2 — Haut du corps ») ne
 paraissent que dans les captures, jamais en texte du site. Libellés
-fixes : « Je rejoins la bêta » pour envoyer, « Rejoindre la bêta » pour aller au
-formulaire. Les textes de référence vivent dans `.context/copy.md`.
+fixes : « Je rejoins la bêta » pour envoyer le formulaire de bêta (hero et milieu
+de l'accueil), « Installer l’app » pour aller à la section d'installation (menu,
+barre basse, liens des pages secondaires). Les textes de référence vivent dans `.context/copy.md`.
 
 ## 11. Règles techniques
 
@@ -335,3 +336,21 @@ gardent la grille entière (3 x 2).
   la grammaire des pages secondaires (bandeau sentier, `.invite`, encart blaze
   profond). Ajouts : `.invite-who`, `.invite-photo`, `.invite-code`, et
   `data-copy-value` sur le bouton de copie.
+- **2026-12-07** : l'app est sur l'App Store (fiche `id6812984428`). La section
+  « Rejoindre la bêta » devient « Installer » (`#installer`) : bouton App Store,
+  Android en lien secondaire, deux captures iOS de l'app (`ios-groupe`,
+  `ios-programmes`), trois étapes. Le formulaire de la section disparaît ; il
+  reste ceux du hero et du milieu de l'accueil. Le choix du téléphone a disparu
+  avec lui : l'encart TestFlight de `merci.html` ne s'affiche donc plus.
+- **2026-12-07, v2** : la section d'installation n'incruste plus les captures
+  dans le panneau (l'effet était mal fait). Choix Android / Apple avec les logos
+  Phosphor (`i-android-logo`, `i-apple-logo`, `i-google-play-logo` dans
+  `sprite.svg`), fiche du store, version et dernière nouveauté, boutons
+  « Installer » et « Rejoindre la bêta » (sur Google Play, les deux renvoient au
+  test fermé), étapes propres à chaque plateforme.
+- **2026-12-07, v3** : logos et badges officiels à la place des pictogrammes.
+  Logo App Store et logo Google Play en couleur, badge App Store (noir) et badge
+  Google Play en français, téléchargés depuis Wikimedia Commons dans
+  `assets/brand/stores/`. Fiche du store sur carte ivoire (plus sombre, lisible
+  sur le blaze). Icône de l'app : `Icon-App-1024x1024@1x.png` d'iOS, qui est
+  l'icône livrée ; `tools/build-assets.py` la régénère.

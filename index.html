@@ -176,7 +176,7 @@
         </nav>
 
         <div class="nav-actions">
-          <a class="btn btn-light btn-sm" href="#beta" data-focus-signup>Rejoindre la bêta</a>
+          <a class="btn btn-light btn-sm" href="#installer">Installer l’app</a>
 
           <button
             class="menu-toggle"
@@ -199,7 +199,7 @@
       <a href="#progression">Les points</a>
       <a href="entreprises.html">Entreprises</a>
       <a href="#faq">Questions fréquentes</a>
-      <a class="btn btn-primary" href="#beta" data-focus-signup>Rejoindre la bêta</a>
+      <a class="btn btn-primary" href="#installer">Installer l’app</a>
     </div>
 
     <main id="contenu">
@@ -274,10 +274,8 @@
               Chaque séance que tu fais compte pour tout le monde.
             </p>
 
-            <!-- Entry point 1 of 3. All three post to the same function
-                 (name="beta-signup"), told apart by the hidden `source`
-                 field. The canonical declaration with the full field set is
-                 the one in #beta; this posts a strict subset. -->
+            <!-- Entry point 1 of 2. Both signup forms post to the same function
+                 (name="beta-signup"), told apart by the hidden `source` field. -->
             <form
               class="form form-inline hero-form"
               data-cta-anchor="hero"
@@ -802,8 +800,7 @@
               sa contribution&#8239;: soit le groupe y arrive, soit il n’y arrive pas.
             </p>
 
-            <!-- Entry point 2 of 3, at the emotional peak of the page. Subset of
-                 the canonical field set. -->
+            <!-- Entry point 2 of 2, at the emotional peak of the page. -->
             <form
                           class="form form-inline"
                           name="beta-signup"
@@ -1158,12 +1155,12 @@
         </div>
       </section>
 
-      <!-- ================= FINALE ================= -->
-      <!-- Entry point 3 of 3, and the CANONICAL form declaration: it carries
-           the superset of every field the other two post. The page ends where
-           the story does: the summit shot plays alone, nothing laid over the
-           fox, then the signup rises over its foot on a deep blaze panel. -->
-      <section class="finale" id="beta" data-cta-anchor="beta">
+      <!-- ================= INSTALLER ================= -->
+      <!-- The app is on the App Store and on the Play test track. Two radio
+           inputs choose the platform; the CSS :has() rules swap the store card
+           and the steps, so the choice works without JavaScript. site.js only
+           pre-selects the platform the visitor's phone runs. -->
+      <section class="finale" id="installer" data-cta-anchor="installer">
         <div class="scene scene-band finale-scene is-stacked">
           <picture class="scene-media" data-drift="through">
                       <source
@@ -1213,127 +1210,127 @@
         </div>
 
         <div class="wrap finale-body">
-          <div class="signup blaze blaze-deep reveal">
-            <div class="signup-head">
+          <div class="signup install blaze blaze-deep reveal">
+            <div class="signup-head install-head">
               <p class="eyebrow eyebrow-live">
                 <span class="pulse" aria-hidden="true"></span>
-                Bêta privée&#8239;· gratuite
+                Installer l’app
               </p>
-              <h2 data-split>Prends ta place dans la vague en cours.</h2>
+              <h2 data-split>Installe Tribos sur ton téléphone.</h2>
               <p class="lede">
-                Laisse ton email. On te prévient dès qu’une place s’ouvre pour
-                ton groupe, et on t’aide à le monter juste après.
+                Choisis ton téléphone&#8239;: la fiche de l’app s’affiche juste en dessous.
               </p>
             </div>
 
-            <form
-                          class="form"
-                          name="beta-signup"
-                          method="post"
-                          action="./merci.html"
-                          data-waitlist
-                          data-success="./merci.html"
-                        >
-                          <input type="hidden" name="form-name" value="beta-signup" />
-                          <input type="hidden" name="source" value="page-beta" />
+            <div class="install-body">
+              <input class="sr-only install-radio" type="radio" id="plat-android" name="plateforme" value="android" />
+              <input class="sr-only install-radio" type="radio" id="plat-apple" name="plateforme" value="apple" checked />
 
-                          <p class="honeypot" aria-hidden="true">
-                            <label for="bot-beta">Laisser ce champ vide</label>
-                            <input id="bot-beta" name="bot-field" type="text" tabindex="-1" autocomplete="off" />
-                          </p>
+              <div class="platform" role="group" aria-label="Ton téléphone">
+                <label class="platform-option platform-android" for="plat-android">
+                  <img class="platform-logo" src="assets/brand/stores/google-play-logo.svg" width="30" height="30" alt="" />
+                  <span>Android</span>
+                </label>
+                <label class="platform-option platform-apple" for="plat-apple">
+                  <img class="platform-logo" src="assets/brand/stores/app-store-logo.svg" width="30" height="30" alt="" />
+                  <span>Apple</span>
+                </label>
+              </div>
 
-                          <!-- Nothing is pre-checked, and the field is not required:
-                               pre-selecting Android would poison the one datum it exists
-                               to collect. -->
-                          <fieldset class="chips" data-field-platform>
-                            <legend>Tu vas l’utiliser sur quel téléphone&#8239;?</legend>
-                            <div class="chips-row">
-                              <label class="chip">
-                                <input type="radio" name="telephone" value="android" />
-                                <span>Android</span>
-                              </label>
-                              <label class="chip">
-                                <input type="radio" name="telephone" value="iphone" />
-                                <span>iPhone</span>
-                              </label>
-                            </div>
-                          </fieldset>
+              <article class="store store-apple" aria-label="Fiche Tribos sur l’App Store">
+                <div class="store-frame">
+                  <div class="store-head">
+                    <img class="store-icon" src="assets/brand/tribos-icon-192.png" width="72" height="72" alt="" />
+                    <div>
+                      <h3 class="store-title">Tribos</h3>
+                      <p class="store-sub">Le sport, mais avec tes potes&#8239;: un objectif par semaine, tenu ensemble.</p>
+                      <p class="store-meta">iPhone</p>
+                    </div>
+                  </div>
+                  <dl class="store-facts">
+                    <div>
+                      <dt>Version</dt>
+                      <dd class="store-version">1.2.0</dd>
+                    </div>
+                    <div>
+                      <dt>Dernière nouveauté</dt>
+                      <dd>Espace coach&#8239;: un coach invite ses clients par code. Tu choisis ce que tu partages, et tu peux le retirer depuis ton profil.</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="store-actions">
+                  <a class="store-badge" href="https://apps.apple.com/app/id6812984428" rel="noopener">
+                    <img src="assets/brand/stores/app-store-badge.svg" width="162" height="48" alt="Télécharger dans l’App Store" />
+                  </a>
+                  <a class="btn btn-ghost btn-lg" href="https://testflight.apple.com/join/Zx22tcmJ" rel="noopener">
+                    Rejoindre la bêta
+                  </a>
+                </div>
+              </article>
 
-                          <div class="field" data-field-email>
-                            <label for="email-beta">Adresse email</label>
-                            <input
-                              id="email-beta"
-                              name="email"
-                              type="email"
-                              inputmode="email"
-                              autocomplete="email"
-                              autocapitalize="off"
-                              autocorrect="off"
-                              spellcheck="false"
-                              enterkeyhint="go"
-                              placeholder="prenom@email.com"
-                              required
-                              aria-describedby="help-beta"
-                            />
-                            <p class="error" id="err-beta" data-error></p>
-                            <p class="help" id="help-beta" data-help data-platform-note>
-                              Un seul email&#8239;: celui de ton accès. Pas de newsletter,
-                              désinscription en un clic.
-                            </p>
-                          </div>
-
-                          <p class="form-status" role="status" aria-live="polite" data-status></p>
-
-                          <button class="btn btn-light btn-lg" type="submit" data-burst data-magnetic="0.16">
-                            Je rejoins la bêta
-                          </button>
-
-                          <p class="consent-note">
-                            En laissant ton email, tu acceptes qu’on te recontacte au sujet
-                            de la bêta Tribos. Rien d’autre, et un lien de désinscription
-                            dans chaque email.
-                            <a href="confidentialite.html">Politique de confidentialité</a>.
-                          </p>
-                        </form>
+              <article class="store store-android" aria-label="Fiche Tribos sur Google Play">
+                <div class="store-frame">
+                  <div class="store-head">
+                    <img class="store-icon" src="assets/brand/tribos-icon-192.png" width="72" height="72" alt="" />
+                    <div>
+                      <h3 class="store-title">Tribos</h3>
+                      <p class="store-sub">Le sport, mais avec tes potes&#8239;: un objectif par semaine, tenu ensemble.</p>
+                      <p class="store-meta">Android</p>
+                    </div>
+                  </div>
+                  <dl class="store-facts">
+                    <div>
+                      <dt>Version</dt>
+                      <dd class="store-version">1.2.0</dd>
+                    </div>
+                    <div>
+                      <dt>Dernière nouveauté</dt>
+                      <dd>Espace coach&#8239;: un coach invite ses clients par code. Tu choisis ce que tu partages, et tu peux le retirer depuis ton profil.</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="store-actions">
+                  <a class="store-badge" href="https://play.google.com/apps/testing/run.evey.tribos" rel="noopener">
+                    <img src="assets/brand/stores/google-play-badge-fr.png" width="124" height="48" alt="Disponible sur Google Play" />
+                  </a>
+                  <a class="btn btn-ghost btn-lg" href="https://play.google.com/apps/testing/run.evey.tribos" rel="noopener">
+                    Rejoindre la bêta
+                  </a>
+                </div>
+              </article>
+            </div>
 
             <div class="signup-support">
-              <div>
-                <h3>Pendant la bêta</h3>
-                <ul class="assurances">
-                                <li>
-                                  <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="assets/icons/sprite.svg#i-check" /></svg>
-                                  <span><strong>Gratuit</strong> pendant toute la bêta. Aucune carte bancaire, jamais demandée.</span>
-                                </li>
-                                <li>
-                                  <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="assets/icons/sprite.svg#i-check" /></svg>
-                                  <span><strong>Android et iPhone.</strong> Sur iPhone, le lien d’installation s’affiche juste après ton inscription.</span>
-                                </li>
-                                <li>
-                                  <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="assets/icons/sprite.svg#i-check" /></svg>
-                                  <span><strong>Pas besoin de matériel</strong> pour démarrer. Plusieurs programmes se font au poids du corps.</span>
-                                </li>
-                                <li>
-                                  <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="assets/icons/sprite.svg#i-check" /></svg>
-                                  <span><strong>Un seul email</strong>, celui de ton accès. Pas de newsletter, désinscription en un clic.</span>
-                                </li>
-                              </ul>
-              </div>
-              <div>
-                <h3>Prochainement dans l’app</h3>
-                <ul class="signup-next">
-                                <li>
-                                  <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="assets/icons/sprite.svg#i-calendar-check" /></svg>
-                                  <span><strong>Séances dans l’agenda.</strong> Les séances qui se posent toutes seules dans vos agendas.</span>
-                                </li>
-                                <li>
-                                  <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="assets/icons/sprite.svg#i-barbell" /></svg>
-                                  <span><strong>Séances ajustées.</strong> Un programme commun, avec des séances adaptées à chaque profil.</span>
-                                </li>
-                                <li>
-                                  <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="assets/icons/sprite.svg#i-sparkle" /></svg>
-                                  <span><strong>Plus de personnalisation</strong>, sans casser la dynamique du groupe.</span>
-                                </li>
-                              </ul>
+              <div class="install-steps">
+                <h3>Trois étapes</h3>
+                <ol class="install-list steps-apple">
+                      <li>
+                        <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-up-right" /></svg>
+                        <span><strong>Installe Tribos</strong> depuis l’App Store, sur ton iPhone.</span>
+                      </li>
+                      <li>
+                        <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="assets/icons/sprite.svg#i-check" /></svg>
+                        <span><strong>Ouvre l’app</strong> et connecte-toi.</span>
+                      </li>
+                      <li>
+                        <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="assets/icons/sprite.svg#i-users-three" /></svg>
+                        <span><strong>Rejoins ton groupe</strong> avec son code, ou crée le tien et invite tes potes.</span>
+                      </li>
+                </ol>
+                <ol class="install-list steps-android">
+                      <li>
+                        <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-up-right" /></svg>
+                        <span><strong>Deviens testeur</strong> avec le bouton ci-dessus, depuis ton téléphone Android.</span>
+                      </li>
+                      <li>
+                        <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="assets/icons/sprite.svg#i-check" /></svg>
+                        <span><strong>Installe Tribos</strong> depuis Google Play, puis ouvre l’app.</span>
+                      </li>
+                      <li>
+                        <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="assets/icons/sprite.svg#i-users-three" /></svg>
+                        <span><strong>Rejoins ton groupe</strong> avec son code, ou crée le tien et invite tes potes.</span>
+                      </li>
+                </ol>
               </div>
             </div>
           </div>
@@ -1398,8 +1395,8 @@
          detaches fixed elements and parks them mid-screen; the tap that opens
          the keyboard should be the one that lands on the real field. -->
     <div class="cta-dock" data-sticky-cta>
-      <p class="cta-dock-line">Bêta gratuite<br />Android et iPhone</p>
-      <a class="btn btn-primary" href="#beta" data-focus-signup>Je rejoins la bêta</a>
+      <p class="cta-dock-line">Disponible sur<br />l’App Store</p>
+      <a class="btn btn-primary" href="#installer">Installer l’app</a>
     </div>
 
     <script src="assets/js/site.js" defer></script>

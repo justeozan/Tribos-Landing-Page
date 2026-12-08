@@ -171,7 +171,7 @@ const NAV = `    <a class="skip-link" href="#contenu">Aller au contenu</a>
 
         <div class="nav-actions">
 
-          <a class="btn btn-light btn-sm" href="/index.html#beta">Rejoindre la bêta</a>
+          <a class="btn btn-light btn-sm" href="/index.html#installer">Installer l’app</a>
 
           <button
             class="menu-toggle"
@@ -193,7 +193,7 @@ const NAV = `    <a class="skip-link" href="#contenu">Aller au contenu</a>
       <a href="/index.html#groupe">Le groupe</a>
       <a href="/entreprises.html">Entreprises</a>
       <a href="/index.html#faq">Questions fréquentes</a>
-      <a class="btn btn-primary" href="/index.html#beta">Rejoindre la bêta</a>
+      <a class="btn btn-primary" href="/index.html#installer">Installer l’app</a>
     </div>
 
 `;
@@ -263,7 +263,7 @@ const FOOTER = `    <footer class="footer">
               <li><a href="/index.html#fonctionnement">Fonctionnement</a></li>
               <li><a href="/index.html#groupe">Le groupe</a></li>
               <li><a href="/index.html#faq">Questions fréquentes</a></li>
-              <li><a href="/index.html#beta">Rejoindre la bêta</a></li>
+              <li><a href="/index.html#installer">Installer l’app</a></li>
             </ul>
           </div>
 
@@ -364,7 +364,7 @@ function render(info, url) {
 
           <p class="hero-secondary reveal" style="--i: 4">
             Sur Android${NNBSP}?
-            <a class="link-arrow" href="/index.html#beta">Rejoindre la bêta ${icon("arrow-right")}</a>
+            <a class="link-arrow" href="/index.html#installer">Installer l’app ${icon("arrow-right")}</a>
           </p>`
     : `
           <p class="hero-secondary reveal" style="--i: 1">

@@ -1163,6 +1163,17 @@
   });
 
   /* =====================================================================
+     Install panel: the platform of the visitor's phone
+
+     The Android / Apple choice works without JavaScript (radio inputs). This
+     only opens the panel on the store the phone runs, to save one tap.
+     ===================================================================== */
+  var platformAndroid = document.getElementById("plat-android");
+  if (platformAndroid && /Android/i.test(navigator.userAgent || "")) {
+    platformAndroid.checked = true;
+  }
+
+  /* =====================================================================
      Share / invite
 
      Tribos is worthless solo, so the confirmation page asks for the second
